@@ -1,0 +1,79 @@
+[project]
+name = "cs229-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "accelerate>=1.2.0",
+    "dataloaders>=0.0.1",
+    "datasets>=4.4.1",
+    "folium>=0.20.0",
+    "geopy>=2.4.1",
+    "geospacial",
+    "holidays>=0.59",
+    "joblib>=1.4.2",
+    "linear-regression",
+    "matplotlib>=3.10.0",
+    "numpy>=2.3.4",
+    "openmeteo-requests>=1.7.4",
+    "pandas>=2.3.3",
+    "polars>=1.35.2",
+    "neural",
+    "scikit-learn>=1.7.2",
+    "scipy>=1.15.0",
+    "seaborn>=0.13.2",
+    "torch",
+    "tqdm>=4.66.0",
+    "trainer",
+    "tslearn>=0.6.3",
+    "wandb>=0.23.0",
+    "torch-spatiotemporal>=0.9.5",
+    "torch-geometric>=2.7.0",
+    "hmmlearn>=0.3.3",
+    "xgboost>=3.1.2",
+    "pydeck>=0.9.1",
+]
+
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-generic", marker = "sys_platform == 'darwin'" },
+  { index = "pytorch-cu124",  marker = "sys_platform == 'linux'"  },
+]
+torchvision = [
+  { index = "pytorch-generic", marker = "sys_platform == 'darwin'" },
+  { index = "pytorch-cu124",  marker = "sys_platform == 'linux'"  },
+]
+torchaudio = [
+  { index = "pytorch-generic", marker = "sys_platform == 'darwin'" },
+  { index = "pytorch-cu124",  marker = "sys_platform == 'linux'"  },
+]
+linear-regression = { workspace = true }
+trainer = { workspace = true }
+geospacial = { workspace = true }
+neural = { workspace = true }
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-generic"
+url = "https://download.pytorch.org/whl/"
+explicit = true
+
+[tool.uv.workspace]
+members = [
+    "models/*",
+    "packages/*",
+]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+
+[tool.uv.extra-build-dependencies]
+torch-scatter = ["torch"]
+torch-sparse = ["torch", "torch-scatter"]
